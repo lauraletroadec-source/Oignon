@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OIGNON — Carnet d'accompagnement</title>
+<style>
+:root{--plum:#390022;--blue:#2379ed;--purple:#8d20a9;--green:#397900;--orange:#cc8200;--ink:#25232a;--bg:#f5f5f8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:var(--plum);color:white;padding:28px 18px;text-align:center}header h1{margin:0;font-size:2rem}header p{margin:6px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;background:white;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+nav button,.action{border:0;border-radius:7px;padding:11px 13px;color:white;font-weight:bold;cursor:pointer}
+nav button{font-size:.88rem}.blue{background:var(--blue)}.purple{background:var(--purple)}.green{background:var(--green)}.orange{background:var(--orange)}
+main{max-width:980px;margin:22px auto;padding:0 14px}.page{display:none}.page.active{display:block}
+.card{background:white;border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 9px #0000000d}
+h2{color:var(--plum);margin-top:0}h3{margin-top:24px;color:#49404a}
+label{display:block;font-weight:600;margin-top:14px}input,textarea,select{width:100%;padding:11px;margin-top:6px;border:1px solid #c9c5cc;border-radius:6px;font:inherit;background:white}
+textarea{min-height:78px;resize:vertical}.check{display:flex;align-items:center;gap:9px;font-weight:normal}.check input{width:auto;margin:0}
+.action{background:var(--plum);margin:8px 8px 0 0}.secondary{background:#555}
+.note{background:#f4edf3;padding:12px;border-radius:8px;font-size:.94rem}
+footer{text-align:center;padding:22px;color:#777}.status{font-size:.9rem;color:#397900}
+@media print{nav,.actions{display:none!important}.page{display:block!important}.card{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<h1>🧅 OIGNON</h1>
+<p>Carnet numérique d'accompagnement au changement technique</p>
+<p>Introduire l'oignon dans la rotation</p>
+</header>
+<nav>
+<button class="blue" onclick="showPage(0)">1. Diagnostic</button>
+<button class="blue" onclick="showPage(1)">2. Rotation</button>
+<button class="blue" onclick="showPage(2)">3. Faisabilité</button>
+<button class="purple" onclick="showPage(3)">4. Décision</button>
+<button class="green" onclick="showPage(4)">5. Essai</button>
+<button class="orange" onclick="showPage(5)">6. Résultats</button>
+<button class="orange" onclick="showPage(6)">7. Bilan</button>
+</nav>
+<main>
+<section class="page active"><div class="card">
+<h2>1. Pourquoi envisager l'oignon ?</h2>
+<p class="note">Je fais décrire la situation actuelle, le problème ou l'objectif. Je pose les questions, je reformule, je note : je ne décide pas à la place de l'agriculteur.</p>
+<label>Exploitation</label><input data-save="exploitation">
+<label>Date du rendez-vous</label><input type="date" data-save="date">
+<h3>Sa situation de départ</h3>
+<label>Surface totale</label><input data-save="surface">
+<label>Cultures actuelles</label><textarea data-save="cultures"></textarea>
+<label>Matériel</label><textarea data-save="materiel"></textarea>
+<label>Main-d'œuvre</label><textarea data-save="mainoeuvre"></textarea>
+<label>D'où vient l'idée ?</label><textarea data-save="idee"></textarea>
+<label>Ce qui fonctionne dans la rotation</label><textarea data-save="fonctionne"></textarea>
+<label>Ce qui pose problème (rentabilité, main-d'œuvre, sol…)</label><textarea data-save="problemes"></textarea>
+<h3>Ce qui pousse l'agriculteur vers l'oignon</h3>
+<label class="check"><input type="checkbox" data-save="motif1"> Diversifier les cultures</label>
+<label class="check"><input type="checkbox" data-save="motif2"> Répondre à un débouché ou à une demande</label>
+<label class="check"><input type="checkbox" data-save="motif3"> Améliorer la rentabilité de la rotation</label>
+<label class="check"><input type="checkbox" data-save="motif4"> Alléger une culture très demandeuse en main-d'œuvre</label>
+<label class="check"><input type="checkbox" data-save="motif5"> Faire évoluer le système de cultures</label>
+<label class="check"><input type="checkbox" data-save="motif6"> Mieux répartir le travail dans l'année</label>
+<label class="check"><input type="checkbox" data-save="motif7"> Donner suite à une idée (visite, échange…)</label>
+<label>Autres motivations</label><input data-save="autres_motifs">
+<h3>Les pistes déjà repérées</h3>
+<label>Quelle variété ? — ce qu'il sait / ce qu'il reste à confirmer</label><textarea data-save="variete_pistes"></textarea>
+<label>Comment implanter (semis, plants, bulbilles…) ?</label><textarea data-save="implantation_pistes"></textarea>
+<label>Matériel : pistes et questions</label><textarea data-save="materiel_pistes"></textarea>
+<label>Ses objectifs avec l'oignon</label><textarea data-save="objectifs"></textarea>
+</div></section>
+
+<section class="page"><div class="card">
+<h2>2. La rotation aujourd'hui</h2>
+<label>Rotation — N-2</label><input data-save="rotation_n2">
+<label>Rotation — N-1</label><input data-save="rotation_n1">
+<label>Culture en cours</label><input data-save="rotation_cours">
+<label>Prévu N+1</label><input data-save="rotation_n1f">
+<label>Le rôle de chaque culture aujourd'hui</label><textarea data-save="role_cultures"></textarea>
+<h3>Où l'oignon pourrait-il se placer ?</h3>
+<label>Avant quelle culture ?</label><input data-save="avant">
+<label>Après quelle culture ?</label><input data-save="apres">
+<label>Sur quelle(s) parcelle(s) ?</label><input data-save="parcelles">
+<label>Pourquoi cet emplacement ?</label><textarea data-save="emplacement"></textarea>
+<label>L'oignon viendrait :</label><select data-save="place"><option value="">Choisir</option><option>En remplacement d'une culture</option><option>En complément</option><option>Sur une nouvelle surface</option></select>
+<label>Points de vigilance</label><textarea data-save="vigilance"></textarea>
+</div></section>
+
+<section class="page"><div class="card">
+<h2>3. L'exploitation est-elle prête ?</h2>
+<p>Pour chaque critère, indiquer si la condition est remplie, reste à travailler ou n'est pas remplie. Ajouter des notes.</p>
+<div id="feasibility"></div>
+<h3>Mon bilan du diagnostic</h3>
+<label>Atouts</label><textarea data-save="atouts"></textarea>
+<label>À vérifier</label><textarea data-save="a_verifier"></textarea>
+<label>Freins</label><textarea data-save="freins"></textarea>
+<h3>Les indicateurs de départ</h3>
+<label>Précédent cultural</label><input data-save="precedent">
+<label>Dernière alliacée</label><input data-save="derniere_alliacee">
+<label>Phosphore</label><input data-save="phosphore">
+<label>Potassium</label><input data-save="potassium">
+<label>Reliquat azoté</label><input data-save="azote">
+<label>Texture du sol</label><input data-save="texture">
+<label>pH</label><input data-save="ph">
+<label>Matière organique</label><input data-save="matiere">
+<label>Adventices</label><textarea data-save="adventices"></textarea>
+<label>Maladies du sol / état sanitaire</label><textarea data-save="maladies"></textarea>
+<label>Drainage</label><input data-save="drainage">
+<label>Objectif de rendement</label><input data-save="objectif_rendement">
+<label>Objectif de calibre</label><input data-save="objectif_calibre">
+<label>Objectif de prix</label><input data-save="objectif_prix">
+</div></section>
+
+<section class="page"><div class="card">
+<h2>4. Que change l'oignon dans son système ?</h2>
+<label>Sa rotation avec l'oignon (N-2 → N-1 → en cours → prévu N+1)</label><textarea data-save="rotation_avec_oignon"></textarea>
+<h3>Ce que l'oignon change</h3>
+<label>Sol et rotation — situation actuelle / avec l'oignon / effet</label><textarea data-save="sol_rotation"></textarea>
+<label>Temps de travail — situation actuelle / avec l'oignon / effet</label><textarea data-save="temps_travail"></textarea>
+<label>Matériel et investissement — situation actuelle / avec l'oignon / effet</label><textarea data-save="materiel_investissement"></textarea>
+<label>Charges — situation actuelle / avec l'oignon / effet</label><textarea data-save="charges"></textarea>
+<label>Débouchés et revenu — situation actuelle / avec l'oignon / effet</label><textarea data-save="debouches_revenu"></textarea>
+<label>Risques — situation actuelle / avec l'oignon / effet</label><textarea data-save="risques"></textarea>
+<h3>Avis et décision</h3>
+<select data-save="decision"><option value="">Choisir</option><option>Tester</option><option>Adapter</option><option>Reporter</option><option>Abandonner</option></select>
+<label>Mon avis de conseillère</label><textarea data-save="avis_conseillere"></textarea>
+<p class="note">La décision appartient à l'agriculteur.</p>
+</div></section>
+
+<section class="page"><div class="card">
+<h2>5. Construire le premier essai</h2>
+<label>Parcelle choisie</label><input data-save="essai_parcelle">
+<label>Surface de l'essai (ha)</label><input type="number" step="0.01" data-save="essai_surface">
+<label>Culture précédente</label><input data-save="essai_precedent">
+<label>Date de plantation prévue</label><input type="date" data-save="date_plantation">
+<label>Variété envisagée</label><input data-save="essai_variete">
+<label>Implantation</label><input data-save="essai_implantation">
+<label>Qui s'en occupe ?</label><input data-save="responsable">
+<label>Matériel</label><textarea data-save="essai_materiel"></textarea>
+<p class="note"><strong>Pourquoi une surface limitée ?</strong><br>Pour apprendre à moindre risque : vérifier le matériel, le temps de travail et la réponse de la culture avant d'engager toute la rotation.</p>
+<h3>Les étapes de mise en œuvre</h3><div id="steps"></div>
+<h3>Visites et rendez-vous</h3>
+<label>Dates, observations et suites à donner</label><textarea data-save="visites"></textarea>
+</div></section>
+
+<section class="page"><div class="card">
+<h2>6. Suivre les résultats</h2>
+<h3>Indicateurs techniques</h3>
+<label>Plants encore vivants après plantation</label><textarea data-save="plants_vivants"></textarea>
+<label>Rendement</label><input data-save="rendement_obtenu">
+<label>Calibre et qualité</label><textarea data-save="calibre_qualite"></textarea>
+<label>Pertes (récolte, stockage)</label><textarea data-save="pertes"></textarea>
+<label>Problèmes sanitaires ou culturaux</label><textarea data-save="problemes_sanitaires"></textarea>
+<h3>Indicateurs économiques</h3>
+<label>Coût de production (plants, main-d'œuvre, mécanisation)</label><textarea data-save="cout_production"></textarea>
+<label>Prix de vente et débouché obtenu</label><textarea data-save="prix_debouche"></textarea>
+<label>Marge estimée de l'essai</label><input data-save="marge_estimee">
+<label>Comparaison avec une culture de référence</label><textarea data-save="comparaison_reference"></textarea>
+<h3>Organisation</h3>
+<label>Heures de travail par étape</label><textarea data-save="heures_travail"></textarea>
+<label>Facilité d'utilisation du matériel</label><textarea data-save="facilite_materiel"></textarea>
+<label>Pics de travail, conflits de calendrier</label><textarea data-save="pics_travail"></textarea>
+<label>Ressenti de l'équipe</label><textarea data-save="ressenti_equipe"></textarea>
+<h3>Ce que nous visons, ce que nous obtenons</h3>
+<label>Ce qui est visé</label><textarea data-save="vise"></textarea>
+<label>Ce que nous obtenons</label><textarea data-save="obtenu"></textarea>
+<h3>Points d'information</h3>
+<label>Rendement et calibre</label><textarea data-save="info_rendement"></textarea>
+<label>Séchage et stockage</label><textarea data-save="info_stockage"></textarea>
+<label>Problèmes sanitaires et culturaux</label><textarea data-save="info_sanitaire"></textarea>
+<label>Prix et marge</label><textarea data-save="info_marge"></textarea>
+</div></section>
+
+<section class="page"><div class="card">
+<h2>7. Analyser et ajuster</h2>
+<label>Ce qui a bien fonctionné</label><textarea data-save="bien_fonctionne"></textarea>
+<label>Les difficultés</label><textarea data-save="difficultes"></textarea>
+<label>Les imprévus</label><textarea data-save="imprevus"></textarea>
+<h3>Comparaison des résultats aux objectifs</h3><div id="comparisons"></div>
+<h3>Les ajustements possibles</h3><div id="adjustments"></div>
+<h3>Sa décision pour la suite</h3>
+<select data-save="decision_suite"><option value="">Choisir</option><option>Poursuivre</option><option>Adapter</option><option>Étendre</option><option>Abandonner</option></select>
+<label>Pourquoi ?</label><textarea data-save="pourquoi_suite"></textarea>
+<h3>Mon accompagnement ensuite</h3>
+<label>Ce que je peux lui apporter</label><textarea data-save="apport"></textarea>
+<label>Ce que je retiens pour d'autres agriculteurs</label><textarea data-save="retenir"></textarea>
+<h3>Mon avis sur le carnet</h3>
+<label>Facile à utiliser en entretien</label><select data-save="avis_facile"><option value="">Choisir</option><option>Pas du tout</option><option>Un peu</option><option>Assez</option><option>Tout à fait</option></select>
+<label>Clair pour l'agriculteur</label><select data-save="avis_clair"><option value="">Choisir</option><option>Pas du tout</option><option>Un peu</option><option>Assez</option><option>Tout à fait</option></select>
+<label>Utile pour décider</label><select data-save="avis_utile"><option value="">Choisir</option><option>Pas du tout</option><option>Un peu</option><option>Assez</option><option>Tout à fait</option></select>
+<label>Adapté au temps dont je dispose</label><select data-save="avis_temps"><option value="">Choisir</option><option>Pas du tout</option><option>Un peu</option><option>Assez</option><option>Tout à fait</option></select>
+<label>Les points forts du carnet</label><textarea data-save="points_forts"></textarea>
+<label>Axes d'amélioration</label><textarea data-save="axes_amelioration"></textarea>
+<label>Contacts utiles</label><textarea data-save="contacts"></textarea>
+</div></section>
+
+<div class="card actions">
+<h2>Enregistrer et récupérer le dossier</h2>
+<p class="status" id="status">Les modifications sont enregistrées automatiquement dans ce navigateur.</p>
+<button class="action" onclick="exportData()">Télécharger les réponses (fichier JSON)</button>
+<button class="action secondary" onclick="window.print()">Imprimer / enregistrer en PDF</button>
+<p><small>Important : les réponses restent sur cet appareil et dans ce navigateur. Télécharge régulièrement une copie de sauvegarde. Ce prototype ne crée pas de comptes et ne synchronise pas les dossiers entre plusieurs appareils.</small></p>
+</div>
+</main>
+<footer>OIGNON — Carnet numérique d'accompagnement</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(n){pages.forEach((p,i)=>p.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});}
+const feasibility=['Parcelle','Sol','Matériel','Main-d’œuvre','Organisation','Débouchés','Connaissances','Contraintes'];
+document.getElementById('feasibility').innerHTML=feasibility.map((x,i)=>`<label>${x}</label><select data-save="faisabilite_${i}"><option value="">Choisir</option><option>Oui</option><option>Pas encore</option><option>Non</option></select><label>Notes — ${x}</label><textarea data-save="notes_faisabilite_${i}"></textarea>`).join('');
+const stages=['Choisir sa parcelle','Préparer le sol','S’équiper','Planter','Suivre la culture','Récolter','Stocker et vendre'];
+document.getElementById('steps').innerHTML=stages.map((x,i)=>`<label>${i+1}. ${x}</label><textarea data-save="etape_${i}" placeholder="Date, observations, responsable…"></textarea>`).join('');
+document.getElementById('comparisons').innerHTML=['Techniques','Économiques','Organisation'].map((x,i)=>`<label>${x}</label><select data-save="comparaison_${i}"><option value="">Choisir</option><option>Atteints</option><option>En partie</option><option>Non atteints</option></select>`).join('');
+const adjustments=['Changer de parcelle','Modifier la surface cultivée','Changer de variété ou de mode de plantation','Revoir le matériel ou passer par une ETA','Revoir l’organisation du travail','Revoir le débouché ou la vente'];
+document.getElementById('adjustments').innerHTML=adjustments.map((x,i)=>`<label class="check"><input type="checkbox" data-save="ajustement_${i}">${x}</label>`).join('');
+function loadData(){document.querySelectorAll('[data-save]').forEach(el=>{const v=localStorage.getItem('oignon_'+el.dataset.save);if(v!==null){if(el.type==='checkbox')el.checked=v==='true';else el.value=v;}})}
+document.addEventListener('input',e=>{if(e.target.dataset.save){localStorage.setItem('oignon_'+e.target.dataset.save,e.target.type==='checkbox'?e.target.checked:e.target.value);document.getElementById('status').textContent='Modifications enregistrées automatiquement dans ce navigateur.';}});
+document.addEventListener('change',e=>{if(e.target.dataset.save){localStorage.setItem('oignon_'+e.target.dataset.save,e.target.type==='checkbox'?e.target.checked:e.target.value);document.getElementById('status').textContent='Modifications enregistrées automatiquement dans ce navigateur.';}});
+function exportData(){const data={};document.querySelectorAll('[data-save]').forEach(el=>data[el.dataset.save]=el.type==='checkbox'?el.checked:el.value);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dossier-accompagnement-oignon.json';a.click();URL.revokeObjectURL(url);}
+loadData();
+</script>
+</body>
+</html>
